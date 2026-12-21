@@ -1,13 +1,17 @@
 #include <Geode/Geode.hpp>
 #include <Geode/modify/PlayLayer.hpp>
-#include <Geode/modify/CCParticleSystemQuad.hpp>
+#include <Geode/modify/CCParticleSystem.hpp>
 
 using namespace geode::prelude;
 
-class $modify(AntiLagParticles, CCParticleSystemQuad) {
-    void draw() {
-        if (Mod::get()->getSettingValue<bool>("enabled") && PlayLayer::get()) return;
-        CCParticleSystemQuad::draw();
+// Corta 100% das particulas na fase sem precisar de headers extras
+class $modify(AntiLagParticles, CCParticleSystem) {
+    void update(float dt) {
+        if (Mod::get()->getSettingValue<bool>("enabled") && PlayLayer::get()) {
+            this->setVisible(false);
+            return;
+        }
+        CCParticleSystem::update(dt);
     }
 };
 
