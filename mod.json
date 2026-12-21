@@ -1,0 +1,12 @@
+{
+  "geode": "6.1.0",
+  "gd": { "android": "2.2091" },
+  "version": "v1.0.0",
+  "id": "lucas2102lu.antilag",
+  "name": "xaAntiLag",
+  "developer": "lucas2102lu",
+  "description": "Reduz travamentos no mobile removendo particulas, rastros e estabilizando o FPS.",
+  "settings": {
+    "enabled": { "name": "Ativado", "type": "bool", "default": true }
+  }
+}
